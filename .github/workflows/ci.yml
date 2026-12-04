@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         version: ['1']
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-26-intel, windows-latest]
         arch: [x64]
         allow_failure: [false]
         include:
@@ -23,12 +23,12 @@ jobs:
             arch: arm64
             allow_failure: false
     steps:
-      - uses: actions/checkout@v3
-      - uses: julia-actions/setup-julia@v2
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
-      - uses: actions/cache@v3
+      - uses: actions/cache@v6
         env:
           cache-name: cache-artifacts
         with:
@@ -41,7 +41,9 @@ jobs:
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
       - uses: julia-actions/julia-processcoverage@v1
+        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' }}
       - uses: codecov/codecov-action@v3
+        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' }}
         with:
           files: lcov.info
 
@@ -66,12 +68,12 @@ jobs:
             test-file: test/gpu/intel.jl
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7
     - name: Setup Julia
       uses: julia-actions/setup-julia@latest
       with:
         version: ${{ matrix.julia-version }}
-    - uses: julia-actions/cache@v2
+    - uses: julia-actions/cache@v3
     - name: Run tests
       run: |
         julia --color=yes --project=./test -e '
