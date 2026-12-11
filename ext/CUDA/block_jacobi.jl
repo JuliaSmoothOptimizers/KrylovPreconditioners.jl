@@ -29,8 +29,8 @@ function _update_gpu(p, j_rowptr, j_colval, j_nzval, device::CUDABackend)
     for b in 1:nblocks
         p.blocklist[b] .= p.cublocks[:,:,b]
     end
-    CUDA.@sync pivot, info = cuBLAS.getrf_batched!(p.blocklist, true)
-    CUDA.@sync pivot, info, p.blocklist = cuBLAS.getri_batched(p.blocklist, pivot)
+    CUDACore.@sync pivot, info = cuBLAS.getrf_batched!(p.blocklist, true)
+    CUDACore.@sync pivot, info, p.blocklist = cuBLAS.getri_batched(p.blocklist, pivot)
     for b in 1:nblocks
         p.cublocks[:,:,b] .= p.blocklist[b]
     end

@@ -1,8 +1,8 @@
 module KrylovPreconditionersCUDAExt
 using LinearAlgebra
 using SparseArrays
-using CUDA
-using CUDA.cuSPARSE, CUDA.cuBLAS
+using CUDACore
+using cuSPARSE, cuBLAS
 using LinearAlgebra: checksquare, BlasReal, BlasFloat
 import LinearAlgebra: ldiv!, mul!
 import Base: size, eltype, unsafe_convert
