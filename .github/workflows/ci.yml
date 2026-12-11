@@ -73,7 +73,6 @@ jobs:
       uses: julia-actions/setup-julia@latest
       with:
         version: ${{ matrix.julia-version }}
-    - uses: julia-actions/cache@v3
     - name: Run tests
       run: |
         julia --color=yes --project=./test -e '
